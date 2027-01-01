@@ -31,12 +31,15 @@
 You need 64-bit Windows 11, an internet connection and about 5 GB of free disk space. You do not need to know programming, and you do not need Claude Code.
 
 1. **[Download the program (zip)](https://github.com/srikanthramisetti/tap-pcb/archive/refs/heads/main.zip)**.
-2. Right-click the downloaded file, choose **Extract All**, and extract it to `C:\tap-pcb`.
-3. Open the new folder until you see `install.bat`, and double-click **`install.bat`**.
+2. Right-click the downloaded file and choose **Properties**. If there is an **Unblock** box at the bottom, tick it and press **OK**. This tells Windows that you trust this download.
+3. Right-click the file again, choose **Extract All**, and extract it to `C:\tap-pcb`.
+4. Open the new folder until you see `install.bat`, and double-click **`install.bat`**.
    - If Windows shows a blue box, "Windows protected your PC", click **More info**, then **Run anyway**. Windows shows it for downloaded files that it does not know.
    - If it asks to install **uv** or **Node.js**, press **Y**. These are two free tools that the program needs.
    - It then downloads about 4 GB, so it can take a while. Wait until it says **Installed**.
-4. Double-click **`run.bat`** to open the program, and press **Try the sample**.
+5. Double-click **`run.bat`** to open the program, and press **Try the sample**.
+
+Something went wrong? See [Problems with the installation](#problems-with-the-installation).
 
 <details>
 <summary>Install the two tools yourself instead</summary>
@@ -59,6 +62,49 @@ If you use [Claude Code](https://claude.com/claude-code), it can do the installa
 > Install this, run the self-test and open the program.
 
 It can also run the tests, explain an error, update the program, or help you change the code. You still enter your board in the program's window: there is no command for running a simulation yet.
+
+## Problems with the installation
+
+| What you see | What to do |
+|---|---|
+| **"Windows protected your PC"** | Click **More info**, then **Run anyway** |
+| **"Smart App Control blocked a file that may be unsafe"** | See [Smart App Control](#smart-app-control) below |
+| **"Unpack the zip first"** | You started `install.bat` inside the zip. Right-click the zip, choose **Extract All**, and use the new folder |
+| **"uv is missing"** or **"Node.js is missing"** | Run `install.bat` again and press **Y** |
+| **The download stops** | Run `install.bat` again. It continues with what is already there |
+| **"A check did not pass"** | Read the lines above it. If only a "responsiveness" line says FAIL, the computer was busy: close other programs and run `install.bat` again. If anything else failed, the program may not work: please report it |
+| **It says "Installed", but nothing opens with `run.bat`** | See [The program does not open](#the-program-does-not-open) below |
+
+### Smart App Control
+
+Smart App Control is a strict Windows 11 check. It blocks script files that come from the internet, whatever is in them, and it has no **Run anyway** button. If you downloaded the zip from this page and trust it:
+
+1. Press **Okay**, and delete the folder that you extracted. Keep the zip.
+2. Right-click the zip and choose **Properties**.
+3. At the bottom, tick **Unblock** and press **OK**.
+4. Choose **Extract All** again, and start `install.bat` in the new folder.
+
+**The program may still not run on such a computer.** Many of the files it needs have no digital signature, and Smart App Control can block those too. There is no fix for that yet. Please do not turn Smart App Control off just for this program: it protects your whole computer, and you may not be able to turn it on again without resetting Windows.
+
+### The program does not open
+
+Wait a minute first. If there is still no window, `run.bat` does not show why, but you can see the reason like this:
+
+1. Open the folder that contains `run.bat`.
+2. Click the address bar at the top of the folder window, type `cmd` and press Enter.
+3. Paste this line and press Enter:
+   ```
+   .venv\Scripts\python.exe shell\main.py
+   ```
+
+- **It mentions an "Application Control policy", or Windows shows a Smart App Control message:** see [Smart App Control](#smart-app-control).
+- **It mentions `webview`, `pythonnet` or `clr`:** only the window fails, and you can use your browser instead. Paste the line below, open the `http://127.0.0.1:...` address that it shows, and keep the black window open while you work.
+  ```
+  .venv\Scripts\python.exe shell\main.py --serve
+  ```
+- **Anything else:** [open an issue](https://github.com/srikanthramisetti/tap-pcb/issues) with a screenshot of the message. Issues are public, and the message can show your Windows user name, so cover it first.
+
+More problems and answers are in the [instructions](INSTRUCTIONS.md#7-if-something-goes-wrong).
 
 ## Documents
 

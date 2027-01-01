@@ -29,7 +29,7 @@ winget install -e --id OpenJS.NodeJS.LTS --source winget
 
 ## 2. Download
 
-**As a zip:** [download the program](https://github.com/srikanthramisetti/tap-pcb/archive/refs/heads/main.zip). Right-click the file, choose **Extract All**, and extract it to a folder with a short path, such as `C:\tap-pcb`. Do not start `install.bat` from inside the zip.
+**As a zip:** [download the program](https://github.com/srikanthramisetti/tap-pcb/archive/refs/heads/main.zip). Right-click the file, choose **Properties**, tick **Unblock** if the box is there, and press **OK**. Then right-click it again, choose **Extract All**, and extract it to a folder with a short path, such as `C:\tap-pcb`. Do not start `install.bat` from inside the zip.
 
 **With Git:**
 
@@ -124,10 +124,10 @@ To put the board into a rocket or an enclosure, press **Add the rocket structure
 |---|---|
 | "uv is missing" or "Node.js is missing" | Run `install.bat` again and press **Y**, or install it yourself (section 1) |
 | "Unpack the zip first" | You started `install.bat` inside the zip. Right-click the zip, choose **Extract All**, and use the new folder |
-| Windows blocks `install.bat` and there is no **Run anyway** | Right-click the zip, choose **Properties**, tick **Unblock**, press **OK**, and extract it again. A work or school computer may not allow it at all |
+| "Smart App Control blocked a file", or there is no **Run anyway** | See [Smart App Control](README.md#smart-app-control). A work or school computer may not allow the program at all |
 | The download stops or fails | Run `install.bat` again. It continues with what is already there |
 | An error about a path that is too long | Move the folder to a short path such as `C:\tap-pcb` |
-| The window does not open | Look in `%APPDATA%\PCBThermalSim\app.log`. Check that the Microsoft Edge WebView2 Runtime is installed; Windows 11 normally includes it |
+| The window does not open | See [The program does not open](README.md#the-program-does-not-open). Also look in `%APPDATA%\PCBThermalSim\app.log`. Check that the Microsoft Edge WebView2 Runtime is installed; Windows 11 normally includes it |
 | The 3D view is slow | See "If the 3D view is slow" in the [user guide](docs/USER_GUIDE.md) |
 | "Not enough memory" | Choose the lighter setting that the program offers, or close other programs |
 | A temperature looks impossible | Read the warnings in Results. The cause is usually an efficiency or a current that was entered wrongly |
