@@ -88,7 +88,9 @@ Smart App Control is a strict Windows 11 check. It blocks script files that come
 
 ### The program does not open
 
-Wait a minute first. If there is still no window, `run.bat` does not show why, but you can see the reason like this:
+`run.bat` opens a black window first. Wait a minute, and keep that window open: closing it closes the program. If the program cannot start, the black window shows the reason.
+
+If you downloaded the program before 3 January 2027, `run.bat` may do nothing at all. Download it again, or start the program like this:
 
 1. Open the folder that contains `run.bat`.
 2. Click the address bar at the top of the folder window, type `cmd` and press Enter.
@@ -97,8 +99,10 @@ Wait a minute first. If there is still no window, `run.bat` does not show why, b
    .venv\Scripts\python.exe shell\main.py
    ```
 
+What the message means:
+
 - **It mentions an "Application Control policy", or Windows shows a Smart App Control message:** see [Smart App Control](#smart-app-control).
-- **It mentions `webview`, `pythonnet` or `clr`:** only the window fails, and you can use your browser instead. Paste the line below, open the `http://127.0.0.1:...` address that it shows, and keep the black window open while you work.
+- **It mentions `webview`, `pythonnet` or `clr`:** only the window fails, and you can use your browser instead. Open `cmd` in the folder as above, paste the line below, open the `http://127.0.0.1:...` address that it shows, and keep the black window open while you work.
   ```
   .venv\Scripts\python.exe shell\main.py --serve
   ```

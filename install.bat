@@ -16,9 +16,7 @@ call npm ci || (popd & goto failed)
 call npm run build || (popd & goto failed)
 popd
 echo Running the self-test, one to two minutes...
-.venv\Scripts\python.exe shell\main.py --selftest || echo A check did not pass. See "The self-test" in INSTRUCTIONS.md.
-echo.
-echo Installed. Start the program with run.bat
+.venv\Scripts\python.exe shell\main.py --selftest && (echo. & echo Installed. Start the program with run.bat) || (echo. & echo Installed, but a check did not pass. See "Problems with the installation" in README.md.)
 if not defined CI pause
 exit /b 0
 :failed
