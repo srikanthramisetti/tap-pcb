@@ -20,16 +20,16 @@ Thermal Analysis for PCBs is experimental. Use its results to compare designs an
 | Internet | For the installation only. Afterwards the program works offline |
 | NVIDIA graphics card | Optional. It speeds up large models |
 
-You can install both tools from PowerShell. Open a new window afterwards.
+`install.bat` offers to install Node.js and uv if they are missing, so you can go straight to the download. To install them yourself, open PowerShell and run:
 
 ```powershell
-winget install OpenJS.NodeJS.LTS
-winget install astral-sh.uv
+winget install -e --id astral-sh.uv --source winget
+winget install -e --id OpenJS.NodeJS.LTS --source winget
 ```
 
 ## 2. Download
 
-**As a zip:** open the [releases page](https://github.com/srikanthramisetti/tap-pcb/releases), download **Source code (zip)** and unpack it into a folder with a short path, such as `C:\tap-pcb`.
+**As a zip:** [download the program](https://github.com/srikanthramisetti/tap-pcb/archive/refs/heads/main.zip). Right-click the file, choose **Extract All**, and extract it to a folder with a short path, such as `C:\tap-pcb`. Do not start `install.bat` from inside the zip.
 
 **With Git:**
 
@@ -44,7 +44,10 @@ Choose one of these.
 
 ### With a double-click
 
-Run **`install.bat`**. It sets up Python, downloads about 4 GB of packages, builds the interface and runs the self-test. Windows may warn you about a file from the internet: open `install.bat` in a text editor first if you want to see what it does.
+1. Open the folder until you see `install.bat`, and double-click it.
+2. If Windows shows a blue box, "Windows protected your PC", click **More info**, then **Run anyway**. Windows shows it for downloaded files that it does not know. To see what the file does first, open it in Notepad.
+3. If it asks to install uv or Node.js, press **Y**. Windows may ask for permission, and the first time it may ask you to accept the terms of its app installer.
+4. Wait. It downloads about 4 GB, builds the interface and runs the self-test. It is done when it says **Installed**.
 
 ### With Claude Code
 
@@ -119,7 +122,9 @@ To put the board into a rocket or an enclosure, press **Add the rocket structure
 
 | What you see | What to do |
 |---|---|
-| "uv is missing" or "Node.js is missing" | Install it (section 1), open a new window and run `install.bat` again |
+| "uv is missing" or "Node.js is missing" | Run `install.bat` again and press **Y**, or install it yourself (section 1) |
+| "Unpack the zip first" | You started `install.bat` inside the zip. Right-click the zip, choose **Extract All**, and use the new folder |
+| Windows blocks `install.bat` and there is no **Run anyway** | Right-click the zip, choose **Properties**, tick **Unblock**, press **OK**, and extract it again. A work or school computer may not allow it at all |
 | The download stops or fails | Run `install.bat` again. It continues with what is already there |
 | An error about a path that is too long | Move the folder to a short path such as `C:\tap-pcb` |
 | The window does not open | Look in `%APPDATA%\PCBThermalSim\app.log`. Check that the Microsoft Edge WebView2 Runtime is installed; Windows 11 normally includes it |

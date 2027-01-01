@@ -28,14 +28,27 @@
 
 ## Install
 
-You need 64-bit Windows 11, about 5 GB of free disk space, [Node.js](https://nodejs.org) 22 or newer, and [uv](https://docs.astral.sh/uv/getting-started/installation/), which fetches the right Python for you. An NVIDIA graphics card is optional.
+You need 64-bit Windows 11, an internet connection and about 5 GB of free disk space. You do not need to know programming, and you do not need Claude Code.
 
-1. Download the source code (zip) from the [latest release](https://github.com/srikanthramisetti/tap-pcb/releases) and unpack it, or clone it:
-   ```powershell
-   git clone https://github.com/srikanthramisetti/tap-pcb.git
-   ```
-2. Double-click **`install.bat`** in the folder. It downloads about 4 GB of packages and runs a self-test.
-3. Double-click **`run.bat`** to open the program, and press **Try the sample**.
+1. **[Download the program (zip)](https://github.com/srikanthramisetti/tap-pcb/archive/refs/heads/main.zip)**.
+2. Right-click the downloaded file, choose **Extract All**, and extract it to `C:\tap-pcb`.
+3. Open the new folder until you see `install.bat`, and double-click **`install.bat`**.
+   - If Windows shows a blue box, "Windows protected your PC", click **More info**, then **Run anyway**. Windows shows it for downloaded files that it does not know.
+   - If it asks to install **uv** or **Node.js**, press **Y**. These are two free tools that the program needs.
+   - It then downloads about 4 GB, so it can take a while. Wait until it says **Installed**.
+4. Double-click **`run.bat`** to open the program, and press **Try the sample**.
+
+<details>
+<summary>Install the two tools yourself instead</summary>
+
+Open PowerShell, run these two commands, and then start `install.bat`:
+
+```powershell
+winget install -e --id astral-sh.uv --source winget
+winget install -e --id OpenJS.NodeJS.LTS --source winget
+```
+
+</details>
 
 There is no ready-made `.exe` yet. The [instructions](INSTRUCTIONS.md) explain every step, your first board, updates and common problems.
 
