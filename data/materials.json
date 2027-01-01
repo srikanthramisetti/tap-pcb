@@ -1,0 +1,373 @@
+{
+ "_note": "Every value has a source. Fields listed in 'unverified' were not read at a primary source: check them.",
+ "materials": {
+  "al6061": {
+   "name": "Aluminium 6061-T6",
+   "k": 152,
+   "density": 2700,
+   "cp": 897,
+   "cte": 2.32e-05,
+   "E": 68900000000.0,
+   "nu": 0.33,
+   "emissivity": 0.09,
+   "source": "https://en.wikipedia.org/wiki/6061_aluminium_alloy ; emissivity: typical handbook value for commercial sheet",
+   "unverified": [
+    "emissivity",
+    "hardness"
+   ],
+   "hardness": 1050000000.0,
+   "aliases": [
+    "6061-T6",
+    "Al 6061-T6",
+    "Aluminium 6061 T6",
+    "AA 6061-T6",
+    "6061-T6 aluminium",
+    "6061-T6 (SS)"
+   ]
+  },
+  "al7075": {
+   "name": "Aluminium 7075-T6",
+   "k": 130,
+   "density": 2810,
+   "cp": 960,
+   "cte": 2.34e-05,
+   "E": 71700000000.0,
+   "nu": 0.33,
+   "emissivity": 0.09,
+   "source": "ASM / MatWeb 7075-T6 data sheet (transcribed)",
+   "unverified": [
+    "cp",
+    "cte",
+    "nu",
+    "emissivity",
+    "hardness"
+   ],
+   "hardness": 1600000000.0,
+   "checked": "2026-12-17 web check: k 130, density 2.81, E 71.7 GPa agree; cp sources conflict (870 mechanical-engineering.com vs 960); cp, CTE, nu, emissivity, hardness remain unverified",
+   "aliases": [
+    "7075-T6",
+    "Al 7075-T6",
+    "AA 7075-T6",
+    "7075-T6 aluminium",
+    "7075-T6 (SN)"
+   ]
+  },
+  "al_anodized": {
+   "name": "Aluminium 6061-T6, black anodised",
+   "k": 152,
+   "density": 2700,
+   "cp": 897,
+   "cte": 2.32e-05,
+   "E": 68900000000.0,
+   "nu": 0.33,
+   "emissivity": 0.85,
+   "source": "https://en.wikipedia.org/wiki/6061_aluminium_alloy ; emissivity of black anodise from spacecraft thermal control tables",
+   "unverified": [
+    "emissivity",
+    "hardness"
+   ],
+   "hardness": 1050000000.0,
+   "aliases": [
+    "Black anodised 6061-T6",
+    "6061-T6 black anodized",
+    "Aluminium 6061-T6, black anodized"
+   ]
+  },
+  "copper": {
+   "name": "Copper (pure)",
+   "k": 401,
+   "k_board": 385,
+   "k_board_source": "385 +/- 15 W/mK measured in the copper layers of printed wiring boards: J. E. Graebner, Electronics Cooling, October 1995",
+   "density": 8935,
+   "cp": 385,
+   "cte": 1.66e-05,
+   "E": 117000000000.0,
+   "nu": 0.34,
+   "emissivity": 0.05,
+   "source": "https://en.wikipedia.org/wiki/Copper",
+   "unverified": [
+    "emissivity",
+    "hardness"
+   ],
+   "hardness": 870000000.0,
+   "resistivity_ohm_m": 1.7241e-08,
+   "resistivity_tempco_per_K": 0.00393,
+   "resistivity_source": "IACS annealed copper, 20 C, 0.00393 per C (copper.org fact sheet, 2026-12-17 check). Rolled and electroplated PCB copper is somewhat higher; that is not checked.",
+   "checked": "resistivity and tempco checked against copper.org; 1.68e-8 (HyperPhysics) pairs with tempco 0.00386, so it was replaced",
+   "aliases": [
+    "Copper",
+    "Pure copper",
+    "Cu"
+   ]
+  },
+  "ss304": {
+   "name": "Stainless steel 304",
+   "k": 16.2,
+   "density": 8000,
+   "cp": 500,
+   "cte": 1.73e-05,
+   "E": 193000000000.0,
+   "nu": 0.29,
+   "emissivity": 0.35,
+   "source": "ASM / MatWeb AISI 304 (transcribed)",
+   "unverified": [
+    "nu",
+    "emissivity",
+    "hardness"
+   ],
+   "hardness": 2100000000.0,
+   "checked": "2026-12-17 web check: k 16.2, density 8000, cp 500, CTE 17.3, E 193 GPa agree with AZoM, EPJ-N table and aerospacemetals within source spread; nu, emissivity, hardness not checked",
+   "aliases": [
+    "AISI 304",
+    "SS304",
+    "SS 304",
+    "304 stainless steel",
+    "304 stainless",
+    "Stainless 304",
+    "1.4301"
+   ]
+  },
+  "steel_alloy": {
+   "name": "Alloy steel (fasteners)",
+   "k": 42.6,
+   "density": 7850,
+   "cp": 475,
+   "cte": 1.3e-05,
+   "E": 205000000000.0,
+   "nu": 0.29,
+   "emissivity": 0.3,
+   "source": "ASM / MatWeb AISI 4140 (transcribed)",
+   "unverified": [
+    "cte",
+    "nu",
+    "emissivity",
+    "hardness"
+   ],
+   "hardness": 3000000000.0,
+   "checked": "2026-12-17 web check: k 42.6, density 7850, cp 475, E 205 GPa agree with 4140 datasheets; CTE changed 12.3 to 13 um/mK (MakeItFrom; Elgin sheet gives 14.6 over 20-600 C), no source found for 12.3",
+   "aliases": [
+    "AISI 4140",
+    "4140 steel",
+    "4140"
+   ]
+  },
+  "ti64": {
+   "name": "Titanium Ti-6Al-4V",
+   "k": 6.7,
+   "density": 4430,
+   "cp": 526,
+   "cte": 8.6e-06,
+   "E": 113000000000.0,
+   "nu": 0.34,
+   "emissivity": 0.4,
+   "source": "https://en.wikipedia.org/wiki/Ti-6Al-4V",
+   "unverified": [
+    "cp",
+    "cte",
+    "emissivity",
+    "hardness"
+   ],
+   "hardness": 3400000000.0,
+   "checked": "2026-12-17 web check: modulus 113.8 GPa lies within the 80-130 GPa TotalMateria range and density 4.43 agrees (Kyocera); k, cp and CTE not confirmed at a primary source",
+   "aliases": [
+    "Ti-6Al-4V",
+    "Ti6Al4V",
+    "Ti 6Al 4V",
+    "Ti64",
+    "Titanium Grade 5",
+    "Grade 5 titanium"
+   ]
+  },
+  "fr4": {
+   "name": "FR-4 laminate (bare)",
+   "k": 0.81,
+   "density": 1850,
+   "cp": 1100,
+   "cte": 1.4e-05,
+   "E": 22000000000.0,
+   "nu": 0.136,
+   "emissivity": 0.9,
+   "source": "https://en.wikipedia.org/wiki/FR-4 (one manufacturer's data)",
+   "unverified": [
+    "cp",
+    "emissivity"
+   ],
+   "tg_C": 120,
+   "tg_source": "https://en.wikipedia.org/wiki/FR-4: glass transition can vary, but is over 120 °C. Laminates of 130 to 180 °C are sold: use your fabricator's value in a custom material",
+   "k_z": 0.29,
+   "cte_z": 7e-05,
+   "aliases": [
+    "FR4",
+    "FR-4"
+   ]
+  },
+  "cfrp": {
+   "name": "CFRP, quasi-isotropic laminate",
+   "k": 5.0,
+   "density": 1600,
+   "cp": 900,
+   "cte": 2e-06,
+   "E": 60000000000.0,
+   "nu": 0.3,
+   "emissivity": 0.85,
+   "source": "typical quasi-isotropic carbon/epoxy (transcribed; varies widely by layup)",
+   "unverified": [
+    "k",
+    "density",
+    "cp",
+    "cte",
+    "E",
+    "nu",
+    "emissivity"
+   ],
+   "k_z": 0.8,
+   "cte_z": 3e-05
+  },
+  "gfrp": {
+   "name": "Glass fibre / epoxy (G-10)",
+   "k": 0.3,
+   "density": 1800,
+   "cp": 1000,
+   "cte": 1.2e-05,
+   "E": 20000000000.0,
+   "nu": 0.14,
+   "emissivity": 0.9,
+   "source": "typical G-10 data sheet (transcribed)",
+   "unverified": [
+    "k",
+    "density",
+    "cp",
+    "cte",
+    "E",
+    "nu",
+    "emissivity"
+   ],
+   "aliases": [
+    "G10",
+    "G-10"
+   ]
+  },
+  "peek": {
+   "name": "PEEK (unfilled)",
+   "k": 0.29,
+   "density": 1300,
+   "cp": 1340,
+   "cte": 4.7e-05,
+   "E": 4000000000.0,
+   "nu": 0.38,
+   "emissivity": 0.9,
+   "source": "Victrex PEEK 450G data sheet (transcribed)",
+   "unverified": [
+    "k",
+    "cp",
+    "cte",
+    "E",
+    "nu",
+    "emissivity"
+   ],
+   "checked": "2026-12-17 web check: density 1.30 g/cc agrees with Victrex 450G; Victrex lists k 0.29 W/mK and tensile modulus 4.0 GPa, so those were changed; CTE (Victrex: 45 flow / 55 average ppm/K below 143 C) kept at 47 and unverified; cp not found",
+   "aliases": [
+    "PEEK"
+   ]
+  },
+  "nylon66": {
+   "name": "Nylon 6/6",
+   "k": 0.25,
+   "density": 1140,
+   "cp": 1670,
+   "cte": 8e-05,
+   "E": 2800000000.0,
+   "nu": 0.39,
+   "emissivity": 0.9,
+   "source": "MatWeb nylon 6/6 (transcribed)",
+   "unverified": [
+    "k",
+    "density",
+    "cp",
+    "cte",
+    "E",
+    "nu",
+    "emissivity"
+   ],
+   "aliases": [
+    "Nylon 66",
+    "PA66",
+    "PA 66",
+    "PA 6/6"
+   ]
+  },
+  "alumina": {
+   "name": "Alumina ceramic (chip bodies)",
+   "k": 30,
+   "density": 3987,
+   "cp": 880,
+   "cte": 6.5e-06,
+   "E": 370000000000.0,
+   "nu": 0.22,
+   "emissivity": 0.8,
+   "source": "https://en.wikipedia.org/wiki/Aluminium_oxide (k, density, cp derived from molar heat capacity)",
+   "unverified": [
+    "cte",
+    "E",
+    "nu",
+    "emissivity"
+   ]
+  },
+  "silicon": {
+   "name": "Silicon",
+   "k": 149,
+   "density": 2329,
+   "cp": 705,
+   "cte": 2.56e-06,
+   "E": 130000000000.0,
+   "nu": 0.27,
+   "emissivity": 0.65,
+   "source": "https://en.wikipedia.org/wiki/Silicon",
+   "unverified": [
+    "E",
+    "nu",
+    "emissivity"
+   ]
+  },
+  "emc": {
+   "name": "Epoxy mould compound (IC package)",
+   "k": 0.8,
+   "density": 1970,
+   "cp": 880,
+   "cte": 1e-05,
+   "E": 24000000000.0,
+   "nu": 0.3,
+   "emissivity": 0.9,
+   "source": "typical moulded-package compound (transcribed; check the package maker's data)",
+   "unverified": [
+    "k",
+    "density",
+    "cp",
+    "cte",
+    "E",
+    "nu",
+    "emissivity"
+   ]
+  },
+  "pad_silicone": {
+   "name": "Silicone thermal gap pad",
+   "k": 3.0,
+   "density": 2900,
+   "cp": 1000,
+   "cte": 0.00015,
+   "E": 1000000.0,
+   "nu": 0.45,
+   "emissivity": 0.9,
+   "source": "typical 3 W/mK gap pad data sheet (transcribed)",
+   "unverified": [
+    "k",
+    "density",
+    "cp",
+    "cte",
+    "E",
+    "nu",
+    "emissivity"
+   ]
+  }
+ }
+}

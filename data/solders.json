@@ -1,0 +1,143 @@
+{
+ "_note": "Every value has a source. Fields listed in 'unverified' were not read at a primary source: check them.",
+ "solders": {
+  "SAC305": {
+   "name": "SAC305 (Sn96.5 Ag3.0 Cu0.5)",
+   "E": 45000000000.0,
+   "nu": 0.36,
+   "cte": 2.35e-05,
+   "k": 58,
+   "density": 7400,
+   "cp": 230,
+   "source": "manufacturer data (transcribed); CTE context https://www.msed.nist.gov/solder/clech/Sn-Ag-Cu_Other.htm",
+   "unverified": [
+    "E",
+    "nu",
+    "cte",
+    "k",
+    "density",
+    "cp"
+   ],
+   "weibull_beta": 4.0,
+   "weibull_source": "typical leadless-joint shape parameter (IPC-SM-785 range 2-4); not verified, edit to match your test data. Tests of SAC305 ball joints found 1.1 to 1.9 (Mi et al., Scientific World Journal 2014, 807693), which means earlier first failures than shown here",
+   "eng": {
+    "two_ef": 0.85,
+    "c0": -0.48,
+    "c1": -0.00093,
+    "c2": 0.0192,
+    "t0": 500.0,
+    "source": "W. Engelmaier, 'Solder Creep-Fatigue Model Parameters for SAC & SnAg Lead-Free Solder Joint Reliability Estimation', Table 1 and Eq. 1-2 (stored with c = -(1/m): c0, c1 negated, c2 negated)"
+   },
+   "cm": {
+    "two_ef": 0.85,
+    "c": -0.468,
+    "source": "Coffin-Manson with the Engelmaier constants of this alloy frozen at a mean joint temperature of 60 \u00b0C and a 15 minute dwell (derived)"
+   },
+   "melt_C": 217,
+   "melt_source": "Libot & Milesi, SMTA Journal 38(1), 2025, p. 5: 'solidus temperature about 217 \u00b0C for SAC305'; Wikipedia, Solder alloys: 217-220"
+  },
+  "SAC405": {
+   "name": "SAC405 (Sn95.5 Ag4.0 Cu0.5)",
+   "E": 46000000000.0,
+   "nu": 0.36,
+   "cte": 2.35e-05,
+   "k": 58,
+   "density": 7440,
+   "cp": 230,
+   "source": "https://www.msed.nist.gov/solder/clech/Sn-Ag-Cu_Other.htm (density); rest transcribed",
+   "unverified": [
+    "E",
+    "nu",
+    "cte",
+    "k",
+    "cp"
+   ],
+   "weibull_beta": 4.0,
+   "weibull_source": "typical leadless-joint shape parameter (IPC-SM-785 range 2-4); not verified, edit to match your test data",
+   "eng": {
+    "two_ef": 0.85,
+    "c0": -0.48,
+    "c1": -0.00093,
+    "c2": 0.0192,
+    "t0": 500.0,
+    "source": "W. Engelmaier, 'Solder Creep-Fatigue Model Parameters for SAC & SnAg Lead-Free Solder Joint Reliability Estimation', Table 1 and Eq. 1-2 (stored with c = -(1/m): c0, c1 negated, c2 negated)"
+   },
+   "cm": {
+    "two_ef": 0.85,
+    "c": -0.468,
+    "source": "Coffin-Manson with the Engelmaier constants of this alloy frozen at a mean joint temperature of 60 \u00b0C and a 15 minute dwell (derived)"
+   },
+   "melt_C": 217,
+   "melt_source": "Wikipedia, Solder alloys"
+  },
+  "Sn63Pb37": {
+   "name": "Sn63Pb37 (eutectic)",
+   "E": 30000000000.0,
+   "nu": 0.4,
+   "cte": 2.4e-05,
+   "k": 50,
+   "density": 8400,
+   "cp": 176,
+   "source": "https://www.msed.nist.gov/solder/clech/Sn-Ag-Cu_Other.htm (CTE); rest transcribed handbook values",
+   "unverified": [
+    "E",
+    "nu",
+    "k",
+    "density",
+    "cp"
+   ],
+   "weibull_beta": 4.0,
+   "weibull_source": "typical leadless-joint shape parameter (IPC-SM-785 range 2-4); not verified, edit to match your test data",
+   "eng": {
+    "two_ef": 0.65,
+    "c0": -0.442,
+    "c1": -0.0006,
+    "c2": 0.0174,
+    "t0": 360.0,
+    "source": "W. Engelmaier, 'Solder Creep-Fatigue Model Parameters for SAC & SnAg Lead-Free Solder Joint Reliability Estimation', Table 1 and Eq. 1-2 (stored with c = -(1/m): c0, c1 negated, c2 negated)"
+   },
+   "cm": {
+    "two_ef": 0.65,
+    "c": -0.422,
+    "source": "Coffin-Manson with the Engelmaier constants of this alloy frozen at a mean joint temperature of 60 \u00b0C and a 15 minute dwell (derived)"
+   },
+   "melt_C": 183,
+   "melt_source": "Wikipedia, Solder alloys (eutectic)"
+  },
+  "SnAg3.5": {
+   "name": "Sn96.5 Ag3.5",
+   "E": 50000000000.0,
+   "nu": 0.36,
+   "cte": 2.3e-05,
+   "k": 57,
+   "density": 7360,
+   "cp": 228,
+   "source": "handbook values (transcribed)",
+   "unverified": [
+    "E",
+    "nu",
+    "cte",
+    "k",
+    "density",
+    "cp"
+   ],
+   "weibull_beta": 4.0,
+   "weibull_source": "typical leadless-joint shape parameter (IPC-SM-785 range 2-4); not verified, edit to match your test data",
+   "eng": {
+    "two_ef": 0.55,
+    "c0": -0.43,
+    "c1": -0.00063,
+    "c2": 0.0182,
+    "t0": 400.0,
+    "source": "W. Engelmaier, 'Solder Creep-Fatigue Model Parameters for SAC & SnAg Lead-Free Solder Joint Reliability Estimation', Table 1 and Eq. 1-2 (stored with c = -(1/m): c0, c1 negated, c2 negated)"
+   },
+   "cm": {
+    "two_ef": 0.55,
+    "c": -0.407,
+    "source": "Coffin-Manson with the Engelmaier constants of this alloy frozen at a mean joint temperature of 60 \u00b0C and a 15 minute dwell (derived)"
+   },
+   "melt_C": 221,
+   "melt_source": "Wikipedia, Solder alloys (eutectic)"
+  }
+ }
+}

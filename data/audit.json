@@ -1,0 +1,145 @@
+{
+ "version": "3.1",
+ "items": [
+  {
+   "model": "Heat balance (all boundaries, live in every run)",
+   "status": "fixed",
+   "against": "Conservation: heat out equals heat in within 1 %"
+  },
+  {
+   "model": "Regulator, MOSFET, diode and resistor power",
+   "status": "verified",
+   "against": "Datasheet curves of TPS56C215 and IRLR7843"
+  },
+  {
+   "model": "Efficiency read from a datasheet",
+   "status": "fixed",
+   "against": "The three datasheets of one real project"
+  },
+  {
+   "model": "Pyro MOSFET heating (pulse, not steady)",
+   "status": "fixed",
+   "against": "Energy of the pulse; igniter data sheet (J-Tek)"
+  },
+  {
+   "model": "Junction temperature (θJC, θJB, ψJT, θJA)",
+   "status": "verified",
+   "against": "TI SPRA953C; ROHM two-resistor notes"
+  },
+  {
+   "model": "Board: real copper of every layer",
+   "status": "fixed",
+   "against": "Trace, cut and layered plate with exact answers; copper 385 W/mK (Graebner 1995)"
+  },
+  {
+   "model": "Plated holes",
+   "status": "verified",
+   "against": "Shen et al. 2020, eq. 3; trace and via in series within 3 %"
+  },
+  {
+   "model": "Datasheet test board (JESD51-7)",
+   "status": "verified",
+   "against": "TLV62569 DDC: 1 to 7 % low. DBV: 38 % low; its datasheet does not name the board"
+  },
+  {
+   "model": "Measured boards",
+   "status": "verified",
+   "against": "Eight published points (Shen et al. 2020): 1 % too high to 24 % too low"
+  },
+  {
+   "model": "FR-4 through the board, 0.29 W/mK",
+   "status": "unverified",
+   "against": "Sources disagree: 0.29 and 0.59. The lower one is used"
+  },
+  {
+   "model": "Your own board, measured",
+   "status": "unverified",
+   "against": "No measurement was made. Source checks do not replace one"
+  },
+  {
+   "model": "Natural convection on vertical plates",
+   "status": "verified",
+   "against": "Lienhard, A Heat Transfer Textbook, eq. 8.13"
+  },
+  {
+   "model": "Natural convection on level plates",
+   "status": "fixed",
+   "against": "Lienhard, A Heat Transfer Textbook, eqs. 8.35, 8.37, 8.38"
+  },
+  {
+   "model": "Air properties and altitude",
+   "status": "fixed",
+   "against": "Lienhard, Table A.6; US Standard Atmosphere 1976"
+  },
+  {
+   "model": "Narrow air gaps",
+   "status": "fixed",
+   "against": "Conduction between plates; Hollands limit (Nu = 1)"
+  },
+  {
+   "model": "Radiation in the cavity and to outside",
+   "status": "fixed",
+   "against": "Exact two-plate solution (Lienhard, ch. 10)"
+  },
+  {
+   "model": "Bolted contact conductance",
+   "status": "verified",
+   "against": "Song and Yovanovich 1988; surface slope of Lambert and Fletcher as quoted by Bahrami et al. 2004"
+  },
+  {
+   "model": "Parts drawn just above the board",
+   "status": "fixed",
+   "against": "Energy path through the solder"
+  },
+  {
+   "model": "Solder life, constants",
+   "status": "fixed",
+   "against": "Engelmaier, Table 1; 12 cases of Peak and Fulton"
+  },
+  {
+   "model": "Solder strain: where a joint is attached",
+   "status": "fixed",
+   "against": "Free expansion mismatch; uniform heating of a real board"
+  },
+  {
+   "model": "Connectors held by pins, not glued",
+   "status": "fixed",
+   "against": "Uniform heating: the board keeps its own expansion"
+  },
+  {
+   "model": "Structural elements",
+   "status": "verified",
+   "against": "Patch test, Timoshenko beam, Lamé cylinder, scikit-fem"
+  },
+  {
+   "model": "Vibration modes",
+   "status": "verified",
+   "against": "Beam theory; two independent solvers"
+  },
+  {
+   "model": "Solder stiffness in vibration",
+   "status": "fixed",
+   "against": "Creep needs time: elastic value used"
+  },
+  {
+   "model": "Battery, harness and pyro current step",
+   "status": "verified",
+   "against": "Thevenin, RC and constant-power solutions"
+  },
+  {
+   "model": "Weibull shape of the solder life",
+   "status": "unverified",
+   "against": "IPC-9701 could not be opened. Published SAC305 tests give 1.1 to 1.9, the app uses 4: survival may be too good"
+  },
+  {
+   "model": "Solder elastic data; several plastics and coatings",
+   "status": "unverified",
+   "against": "Flagged in data/materials.json and data/solders.json"
+  },
+  {
+   "model": "Heat leaving through a scope cut",
+   "status": "unverified",
+   "against": "Assumption: cut faces at air temperature. Compare with the whole rocket"
+  }
+ ]
+}

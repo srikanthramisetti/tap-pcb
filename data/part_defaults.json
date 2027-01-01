@@ -1,0 +1,25 @@
+{
+  "_note": "First-guess material for the 3D body of each part class. Every entry is a stand-in chosen from the materials in materials.json, not a measurement of any real part: the 'unverified' list says what is not confirmed. The user (or the BOM) overrides any of them and the app labels results that rest on one.",
+  "classes": {
+    "resistor":   {"label": "Resistor",       "material": "alumina", "source": "Chip resistors are built on an alumina substrate (manufacturer construction notes, e.g. Vishay chip resistor FAQ).", "unverified": ["body is alumina plus thin film and coating; treated as solid alumina"]},
+    "capacitor":  {"label": "Capacitor",      "material": "alumina", "source": "Stand-in: MLCC bodies are barium-titanate ceramic, not alumina.", "unverified": ["material is a stand-in, MLCC dielectric differs", "tantalum and electrolytic bodies differ again"]},
+    "inductor":   {"label": "Inductor",       "material": "emc",     "source": "Stand-in: moulded power inductors are ferrite or metal-composite in resin.", "unverified": ["material is a stand-in"]},
+    "ferrite":    {"label": "Ferrite bead",   "material": "alumina", "source": "Stand-in: ferrite is a ceramic; alumina is the nearest ceramic in the materials file.", "unverified": ["material is a stand-in"]},
+    "diode":      {"label": "Diode",          "material": "emc",     "source": "Plastic-encapsulated packages use epoxy moulding compound (JEDEC package practice).", "unverified": ["glass SOD packages differ"]},
+    "led":        {"label": "LED",            "material": "emc",     "source": "Stand-in: LED packages use silicone or epoxy resin over a ceramic or plastic body.", "unverified": ["material is a stand-in"]},
+    "transistor": {"label": "Transistor",     "material": "emc",     "source": "Plastic-encapsulated packages use epoxy moulding compound.", "unverified": ["leadframe and exposed pad are not modelled"]},
+    "ic":         {"label": "IC",             "material": "emc",     "source": "Plastic-encapsulated packages use epoxy moulding compound.", "unverified": ["leadframe, die and exposed pad are not modelled", "ceramic and metal-lid packages differ"]},
+    "connector":  {"label": "Connector",      "material": "nylon66", "source": "Stand-in: connector housings are commonly polyamide or LCP.", "unverified": ["material is a stand-in", "metal shells and pins are not modelled"]},
+    "crystal":    {"label": "Crystal",        "material": "alumina", "source": "Stand-in: SMD crystal packages are ceramic with a metal lid.", "unverified": ["material is a stand-in"]},
+    "fuse":       {"label": "Fuse",           "material": "alumina", "source": "Stand-in: chip fuses are ceramic or glass bodies.", "unverified": ["material is a stand-in"]},
+    "switch":     {"label": "Switch",         "material": "nylon66", "source": "Stand-in: tact and slide switch housings are plastic.", "unverified": ["material is a stand-in"]},
+    "nothermal":  {"label": "No thermal data needed", "material": "copper", "source": "Mounting holes, fiducials and jumper pads carry no dissipation; copper is a placeholder so the body has a material.", "unverified": ["placeholder material"]},
+    "testpoint":  {"label": "Test point",     "material": "copper",  "source": "Test points are plated copper pads or pins.", "unverified": []}
+  },
+  "prefixes": {
+    "_source": "Reference designator letters follow IEEE 315 / ASME Y14.44 as used by KiCad and Altium; a prefix not listed is sent to Needs review.",
+    "R": "resistor", "RN": "resistor", "RV": "resistor", "RT": "resistor", "C": "capacitor", "L": "inductor", "FB": "ferrite", "D": "diode",
+    "LED": "led", "Q": "transistor", "U": "ic", "IC": "ic", "J": "connector", "P": "connector", "CN": "connector", "Y": "crystal",
+    "F": "fuse", "SW": "switch", "TP": "testpoint", "MH": "nothermal", "H": "nothermal", "FID": "nothermal", "JP": "nothermal", "MP": "nothermal"
+  }
+}

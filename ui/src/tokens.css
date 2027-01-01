@@ -1,0 +1,196 @@
+@import 'tailwindcss';
+
+/* Design tokens. The only place colours, type and shape are defined (see docs/DESIGN.md). */
+@theme {
+  --color-*: initial;
+  --color-bg: #0a0a12;
+  --color-panel: #10111d;
+  --color-raised: #171929;
+  --color-line: #262a44;
+  --color-text: #e4e8f5;
+  --color-muted: #9aa3c0;
+  --color-cyan: #00f0ff;
+  --color-magenta: #ff2a6d;
+  --color-amber: #ffb000;
+  --color-green: #7dff5a;
+
+  --font-display: 'Chakra Petch', sans-serif;
+  --font-sans: 'IBM Plex Sans', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  --text-cap: 11px;
+  --text-dense: 12px;
+  --text-body: 13px;
+  --text-title: 15px;
+  --text-readout: 20px;
+  --text-hero: 28px;
+}
+
+:root {
+  color-scheme: dark;
+  --chamfer: 8px;
+  --glow: 0 0 12px color-mix(in srgb, #00f0ff 35%, transparent);
+  --fast: 120ms;
+  --move: 180ms;
+}
+
+html.high-contrast {
+  --color-line: #6a72a8;
+  --color-muted: #cdd3ea;
+}
+
+html.reduced-motion *,
+html.reduced-motion *::before,
+html.reduced-motion *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: 400 13px/1.45 var(--font-sans);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+.cap {
+  font-size: var(--text-cap);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  font-family: var(--font-display);
+}
+
+/* Chamfered HUD corners: a clipped panel over a 1px line colour. */
+.chamfer {
+  clip-path: polygon(var(--chamfer) 0, 100% 0, 100% calc(100% - var(--chamfer)), calc(100% - var(--chamfer)) 100%, 0 100%, 0 var(--chamfer));
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px;
+  border: 1px solid var(--color-line);
+  background: var(--color-raised);
+  color: var(--color-text);
+  font: 500 12px var(--font-sans);
+  white-space: nowrap;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: border-color var(--fast), box-shadow var(--fast), background var(--fast);
+}
+.btn:hover:not(:disabled) { border-color: var(--color-cyan); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-primary {
+  background: var(--color-cyan);
+  border-color: var(--color-cyan);
+  color: var(--color-bg);
+  border-radius: 0;
+  clip-path: polygon(var(--chamfer) 0, 100% 0, 100% calc(100% - var(--chamfer)), calc(100% - var(--chamfer)) 100%, 0 100%, 0 var(--chamfer));
+}
+.btn-primary:hover:not(:disabled) { filter: drop-shadow(0 0 6px #00f0ff66); }
+.btn-danger { border-color: var(--color-magenta); color: var(--color-magenta); }
+.btn-on { border-color: var(--color-cyan); color: var(--color-cyan); }
+
+:focus-visible { outline: 1px solid var(--color-cyan); outline-offset: 1px; box-shadow: var(--glow); }
+
+input, select, textarea {
+  background: var(--color-raised);
+  border: 1px solid var(--color-line);
+  border-radius: 2px;
+  color: var(--color-text);
+  height: 28px;
+  padding: 0 8px;
+  width: 100%;
+  min-width: 0;
+  font: 400 12px var(--font-mono);
+}
+textarea { height: auto; padding: 6px 8px; }
+input[type='checkbox'] { width: 14px; height: 14px; accent-color: #00f0ff; }
+input[type='range'] { accent-color: #00f0ff; padding: 0; border: 0; background: transparent; }
+input[aria-invalid='true'] { border-color: var(--color-magenta); }
+
+table { border-collapse: collapse; width: 100%; font-size: var(--text-dense); }
+th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--color-panel);
+  text-align: left;
+  font: 600 11px var(--font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  border-bottom: 1px solid var(--color-line);
+  padding: 4px 6px;
+}
+td { height: 28px; padding: 2px 6px; border-bottom: 1px solid var(--color-line); }
+tr.selectable { cursor: pointer; }
+tr.selectable:hover { background: var(--color-raised); }
+tr.selected { background: var(--color-raised); box-shadow: inset 2px 0 0 var(--color-cyan); }
+
+[data-tip] { position: relative; }
+[data-tip]:hover::after, [data-tip]:focus-visible::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: 0;
+  top: calc(100% + 4px);
+  z-index: 40;
+  width: max-content;
+  max-width: 260px;
+  padding: 6px 8px;
+  background: var(--color-raised);
+  border: 1px solid var(--color-cyan);
+  color: var(--color-text);
+  font: 400 12px/1.4 var(--font-sans);
+  text-transform: none;
+  letter-spacing: 0;
+  white-space: normal;
+}
+
+.viewport-grid {
+  background-image: linear-gradient(#262a4440 1px, transparent 1px), linear-gradient(90deg, #262a4440 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.bracket { position: absolute; width: 16px; height: 16px; border-color: var(--color-cyan); pointer-events: none; }
+
+@keyframes scan { from { transform: translateY(-100%); } to { transform: translateY(100%); } }
+.scanline {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(transparent 92%, #00f0ff22 100%);
+  animation: scan 240ms linear 1 forwards;
+  opacity: 1;
+}
+@keyframes enter { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.enter { animation: enter var(--move) ease-out; }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: var(--color-line); }
+
+/* A select in a table cell sizes to its longest option, so "Other" is never cut to "Othe". */
+td select { width: auto; min-width: 100%; text-overflow: clip; field-sizing: content; }   /* sized to the chosen option, not the longest one */

@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+node_modules/
+ui/dist/
+build/
+dist/
+*.spec.bak
+graphify-out/
+*.pcbsim
+.pytest_cache/
+samples/user/*
+!samples/user/README.md

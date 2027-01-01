@@ -1,0 +1,65 @@
+{
+ "source": "Lienhard & Lienhard, A Heat Transfer Textbook, 6th ed. v6.00, Table A.6 (air at 1 atm, 200-700 K): k, mu, Pr",
+ "T": [
+  200.0,
+  250.0,
+  300.0,
+  350.0,
+  400.0,
+  450.0,
+  500.0,
+  550.0,
+  600.0,
+  650.0,
+  700.0
+ ],
+ "k": [
+  0.0185,
+  0.0226,
+  0.0264,
+  0.03,
+  0.0335,
+  0.0368,
+  0.0399,
+  0.043,
+  0.046,
+  0.0489,
+  0.0518
+ ],
+ "mu": [
+  1.333e-05,
+  1.604e-05,
+  1.854e-05,
+  2.087e-05,
+  2.306e-05,
+  2.512e-05,
+  2.709e-05,
+  2.897e-05,
+  3.077e-05,
+  3.25e-05,
+  3.418e-05
+ ],
+ "Pr": [
+  0.726,
+  0.715,
+  0.707,
+  0.702,
+  0.699,
+  0.698,
+  0.698,
+  0.7,
+  0.703,
+  0.706,
+  0.71
+ ],
+ "R": 287.053,
+ "R_source": "US Standard Atmosphere 1976: R* 8314.32 J/(kmol K) over the sea-level molar mass 28.9644 kg/kmol",
+ "cp": 1007,
+ "molecule_diameter": 3.65e-10,
+ "molecule_diameter_source": "US Standard Atmosphere 1976, p. 4: effective collision diameter",
+ "accommodation_beta": 2.475,
+ "accommodation_source": "(2-a)/a * 2g/(g+1) / Pr: form from Song, Yovanovich 1988 (mhtl88) eq. for M; a = 0.80 for nitrogen on 304 steel, Trott et al., AIAA/Sandia (OSTI), abstract and table; g = 1.400, US Std Atm 1976; Pr = 0.707",
+ "unverified": [
+  "cp"
+ ]
+}
